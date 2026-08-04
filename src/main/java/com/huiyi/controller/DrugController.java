@@ -1,5 +1,6 @@
 package com.huiyi.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.huiyi.common.result.R;
 import com.huiyi.entity.Drug;
@@ -20,8 +21,15 @@ public class DrugController {
     @Operation(summary = "分页查询药品")
     @GetMapping("/page")
     public R<?> page(@RequestParam(defaultValue = "1") Integer current,
-                     @RequestParam(defaultValue = "10") Integer size) {
-        return R.ok(drugService.page(new Page<>(current, size)));
+                     @RequestParam(defaultValue = "10") Integer size,
+                     @RequestParam(required = false) String keyword) {
+        LambdaQueryWrapper<Drug> wrapper = new LambdaQueryWrapper<>();
+        if (keyword != null && !keyword.isEmpty()) {
+            wrapper.and(w -> w.like(Drug::getDrugName, keyword)
+                    .or().like(Drug::getDrugEffect, keyword));
+        }
+        wrapper.orderByDesc(Drug::getDrugId);
+        return R.ok(drugService.page(new Page<>(current, size), wrapper));
     }
 
     @Operation(summary = "查询所有药品")
