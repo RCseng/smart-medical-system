@@ -17,6 +17,9 @@ spring:
     date-format: yyyy-MM-dd HH:mm:ss
     time-zone: Asia/Shanghai
 
+file:
+  upload-path: D:/zhyl/back/uploads/
+
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true

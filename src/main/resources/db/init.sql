@@ -33,6 +33,7 @@ CREATE TABLE china (
 DROP TABLE IF EXISTS city;
 CREATE TABLE city (
     city_id     BIGINT  NOT NULL AUTO_INCREMENT COMMENT '城市主键编号',
+    city_name   VARCHAR(255) DEFAULT NULL COMMENT '城市名称',
     city_number INT     DEFAULT NULL COMMENT '城市编码数字',
     createtime  DATETIME DEFAULT NULL COMMENT '创建时间',
     updatetime  DATETIME DEFAULT NULL COMMENT '更新时间',
@@ -204,3 +205,17 @@ INSERT INTO doctor_level (name) VALUES
 
 -- 诊治类型初始数据
 INSERT INTO treat_type (name) VALUES ('门诊'), ('住院');
+
+-- 权限菜单初始数据
+INSERT INTO premission (name, title, path, pid, level) VALUES 
+('home', '主页数据面板', '/home', 0, 1),
+('doctor', '医师管理', '/doctor', 0, 1),
+('drugCompany', '医药公司管理', '/drugCompany', 0, 1),
+('material', '必备材料管理', '/material', 0, 1),
+('city', '城市信息管理', '/city', 0, 1),
+('sale', '销售地点管理', '/sale', 0, 1),
+('drug', '药品信息管理', '/drug', 0, 1);
+
+-- 角色权限关系（角色1管理员拥有全部菜单）
+INSERT INTO role_permission (per_id, roleName) VALUES 
+(1, '1'), (2, '1'), (3, '1'), (4, '1'), (5, '1'), (6, '1'), (7, '1');

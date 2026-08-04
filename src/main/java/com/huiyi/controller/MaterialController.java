@@ -1,5 +1,6 @@
 package com.huiyi.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.huiyi.common.result.R;
 import com.huiyi.entity.Material;
@@ -20,8 +21,14 @@ public class MaterialController {
     @Operation(summary = "分页查询必备材料")
     @GetMapping("/page")
     public R<?> page(@RequestParam(defaultValue = "1") Integer current,
-                     @RequestParam(defaultValue = "10") Integer size) {
-        return R.ok(materialService.page(new Page<>(current, size)));
+                     @RequestParam(defaultValue = "10") Integer size,
+                     @RequestParam(required = false) String keyword) {
+        LambdaQueryWrapper<Material> wrapper = new LambdaQueryWrapper<>();
+        if (keyword != null && !keyword.isEmpty()) {
+            wrapper.and(w -> w.like(Material::getTitle, keyword).or().like(Material::getMessage, keyword));
+        }
+        wrapper.orderByDesc(Material::getId);
+        return R.ok(materialService.page(new Page<>(current, size), wrapper));
     }
 
     @Operation(summary = "根据ID查询材料")

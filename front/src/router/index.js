@@ -19,6 +19,12 @@ const routes = [
         meta: { title: '主页数据面板', icon: 'HomeFilled' }
       },
       {
+        path: 'account',
+        name: 'Account',
+        component: () => import('@/views/account/index.vue'),
+        meta: { title: '用户管理', icon: 'Avatar' }
+      },
+      {
         path: 'doctor',
         name: 'Doctor',
         component: () => import('@/views/doctor/index.vue'),

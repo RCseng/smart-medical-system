@@ -6,8 +6,8 @@ export const useUserStore = defineStore('user', () => {
   const token = ref(localStorage.getItem('token') || '')
   const userInfo = ref(null)
 
-  const login = async (uname, pwd) => {
-    const res = await request.post('/account/login', { uname, pwd })
+  const login = async (uname, pwd, uuid, code) => {
+    const res = await request.post('/account/login', { uname, pwd, uuid, code })
     localStorage.setItem('token', res.data.tokenValue)
     token.value = res.data.tokenValue
     return res

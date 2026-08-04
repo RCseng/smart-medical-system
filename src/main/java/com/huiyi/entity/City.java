@@ -12,6 +12,7 @@ import java.time.LocalDateTime;
 public class City {
     @TableId(type = IdType.AUTO)
     private Long cityId;
+    private String cityName;
     private Integer cityNumber;
     private LocalDateTime createtime;
     private LocalDateTime updatetime;

@@ -10,4 +10,8 @@ public class LoginDto {
 
     @NotBlank(message = "密码不能为空")
     private String pwd;
+
+    private String uuid;
+
+    private String code;
 }

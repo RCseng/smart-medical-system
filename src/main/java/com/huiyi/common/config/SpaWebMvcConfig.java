@@ -19,6 +19,10 @@ public class SpaWebMvcConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        // 上传文件映射
+        registry.addResourceHandler("/upload/**")
+                .addResourceLocations("file:D:/zhyl/back/uploads/");
+
         // 标准静态资源映射
         registry.addResourceHandler("/index.html", "/favicon.ico", "/assets/**")
                 .addResourceLocations("classpath:/static/index.html",

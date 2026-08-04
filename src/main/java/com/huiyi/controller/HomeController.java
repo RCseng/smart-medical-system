@@ -1,6 +1,7 @@
 package com.huiyi.controller;
 
 import com.huiyi.common.result.R;
+import com.huiyi.mapper.DoctorMapper;
 import com.huiyi.service.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -29,6 +30,8 @@ public class HomeController {
     private MedicalPolicyService medicalPolicyService;
     @Autowired
     private CompanyPolicyService companyPolicyService;
+    @Autowired
+    private DoctorMapper doctorMapper;
 
     @Operation(summary = "获取主页统计数据")
     @GetMapping("/stats")
@@ -41,15 +44,31 @@ public class HomeController {
         return R.ok(data);
     }
 
+    @Operation(summary = "医师职称分布（柱状图）")
+    @GetMapping("/doctorLevelStats")
+    public R<?> doctorLevelStats() {
+        return R.ok(doctorMapper.selectLevelStats());
+    }
+
+    @Operation(summary = "医院科室分布（饼状图）")
+    @GetMapping("/hospitalStats")
+    public R<?> hospitalStats() {
+        return R.ok(doctorMapper.selectHospitalStats());
+    }
+
     @Operation(summary = "获取最新医保政策")
     @GetMapping("/medicalPolicies")
     public R<?> medicalPolicies() {
-        return R.ok(medicalPolicyService.list());
+        return R.ok(medicalPolicyService.lambdaQuery()
+                .orderByDesc(com.huiyi.entity.MedicalPolicy::getId)
+                .last("limit 5").list());
     }
 
     @Operation(summary = "获取最新医药公司政策")
     @GetMapping("/companyPolicies")
     public R<?> companyPolicies() {
-        return R.ok(companyPolicyService.list());
+        return R.ok(companyPolicyService.lambdaQuery()
+                .orderByDesc(com.huiyi.entity.CompanyPolicy::getId)
+                .last("limit 5").list());
     }
 }

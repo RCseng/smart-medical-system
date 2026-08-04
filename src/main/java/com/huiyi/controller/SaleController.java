@@ -1,8 +1,10 @@
 package com.huiyi.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.huiyi.common.result.R;
 import com.huiyi.entity.Sale;
+import com.huiyi.mapper.SaleMapper;
 import com.huiyi.service.SaleService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -16,12 +18,26 @@ public class SaleController {
 
     @Autowired
     private SaleService saleService;
+    @Autowired
+    private SaleMapper saleMapper;
+
+    @Operation(summary = "销售地点月度新增趋势")
+    @GetMapping("/trend")
+    public R<?> trend() {
+        return R.ok(saleMapper.selectMonthTrend());
+    }
 
     @Operation(summary = "分页查询销售地点")
     @GetMapping("/page")
     public R<?> page(@RequestParam(defaultValue = "1") Integer current,
-                     @RequestParam(defaultValue = "10") Integer size) {
-        return R.ok(saleService.page(new Page<>(current, size)));
+                     @RequestParam(defaultValue = "10") Integer size,
+                     @RequestParam(required = false) String keyword) {
+        LambdaQueryWrapper<Sale> wrapper = new LambdaQueryWrapper<>();
+        if (keyword != null && !keyword.isEmpty()) {
+            wrapper.and(w -> w.like(Sale::getSaleName, keyword).or().like(Sale::getSalePhone, keyword));
+        }
+        wrapper.orderByDesc(Sale::getSaleId);
+        return R.ok(saleService.page(new Page<>(current, size), wrapper));
     }
 
     @Operation(summary = "查询所有销售地点(地图用)")

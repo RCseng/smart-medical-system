@@ -1,5 +1,6 @@
 package com.huiyi.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.huiyi.common.result.R;
 import com.huiyi.entity.CompanyPolicy;
@@ -26,8 +27,22 @@ public class DrugCompanyController {
     @Operation(summary = "分页查询医药公司")
     @GetMapping("/page")
     public R<?> page(@RequestParam(defaultValue = "1") Integer current,
-                     @RequestParam(defaultValue = "10") Integer size) {
-        return R.ok(drugCompanyService.page(new Page<>(current, size)));
+                     @RequestParam(defaultValue = "10") Integer size,
+                     @RequestParam(required = false) String keyword) {
+        LambdaQueryWrapper<DrugCompany> wrapper = new LambdaQueryWrapper<>();
+        if (keyword != null && !keyword.isEmpty()) {
+            wrapper.and(w -> w.like(DrugCompany::getCompanyName, keyword).or().like(DrugCompany::getCompanyPhone, keyword));
+        }
+        wrapper.orderByDesc(DrugCompany::getCompanyId);
+        return R.ok(drugCompanyService.page(new Page<>(current, size), wrapper));
+    }
+
+    @Operation(summary = "查询所有医药公司(下拉列表)")
+    @GetMapping("/list")
+    public R<?> list() {
+        return R.ok(drugCompanyService.lambdaQuery()
+                .select(com.huiyi.entity.DrugCompany::getCompanyId, com.huiyi.entity.DrugCompany::getCompanyName)
+                .list());
     }
 
     @Operation(summary = "根据ID查询医药公司")
