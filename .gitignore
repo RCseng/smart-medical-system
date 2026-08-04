@@ -1,0 +1,19 @@
+# IDEA
+.idea/
+*.iml
+
+# Maven
+target/
+*.jar
+*.war
+
+# Node / 前端
+front/node_modules/
+front/dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
