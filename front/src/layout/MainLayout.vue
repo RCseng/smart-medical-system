@@ -77,11 +77,15 @@ const currentTitle = computed(() => route.meta?.title || '')
 
 const menuRoutes = computed(() => {
   const root = router.options.routes.find(r => r.path === '/')
-  return root?.children || []
+  const all = root?.children || []
+  // 按权限过滤菜单
+  const perms = userStore.permissions
+  if (!perms || perms.length === 0) return all
+  return all.filter(r => !r.meta?.permission || perms.includes(r.meta.permission))
 })
 
 onMounted(async () => {
-  try { const res = await userStore.getUserInfo(); userInfo.value = res.data } catch (e) {}
+  try { const res = await userStore.getUserInfo(); userInfo.value = res.data.account } catch (e) {}
 })
 
 const toggleFullscreen = () => {

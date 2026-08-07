@@ -2,12 +2,16 @@
 -- 慧医数字医疗应用系统 - 测试数据脚本
 -- 密码统一为 123456（MD5: e10adc3949ba59abbe56e057f20f883e）
 -- =============================================
+-- 幂等性提示：本脚本可安全重复执行，每节先删后插
+-- =============================================
+
 USE huiyi_medical;
 
 -- =============================================
 -- 1. 用户账号（医师+患者）
 -- =============================================
-INSERT INTO account (uname, pwd, realname, phonenumber, utype, createtime) VALUES
+DELETE FROM account WHERE uname IN ('zhangwei','lina','wangqiang','zhaomin','liuyang','chenjing','yangfan','zhoulei','wuxin','zhengshuang','sunli','qianjin','machao','huangli','linfeng','patient01','patient02','patient03','patient04','patient05','patient06','patient07','patient08','patient09','patient10');
+INSERT IGNORE INTO account (uname, pwd, realname, phonenumber, utype, createtime) VALUES
 ('zhangwei',   'e10adc3949ba59abbe56e057f20f883e', '张伟',   '13800010001', '2', '2025-03-15 09:00:00'),
 ('lina',       'e10adc3949ba59abbe56e057f20f883e', '李娜',   '13800010002', '2', '2025-03-20 10:30:00'),
 ('wangqiang',  'e10adc3949ba59abbe56e057f20f883e', '王强',   '13800010003', '2', '2025-04-01 08:15:00'),
@@ -37,7 +41,8 @@ INSERT INTO account (uname, pwd, realname, phonenumber, utype, createtime) VALUE
 -- =============================================
 -- 2. 医师信息（account_id 对应上面的医师账号 2~16）
 -- =============================================
-INSERT INTO doctor (account_id, hospital, level_id, age, createtime) VALUES
+DELETE FROM doctor WHERE account_id BETWEEN 2 AND 16;
+INSERT IGNORE INTO doctor (account_id, hospital, level_id, age, createtime) VALUES
 (2,  '青岛第一人民医院',   1, 52, '2025-03-15 09:00:00'),
 (3,  '青岛第一人民医院',   2, 45, '2025-03-20 10:30:00'),
 (4,  '青岛市立医院',       1, 55, '2025-04-01 08:15:00'),
@@ -57,7 +62,8 @@ INSERT INTO doctor (account_id, hospital, level_id, age, createtime) VALUES
 -- =============================================
 -- 3. 患者信息
 -- =============================================
-INSERT INTO patient (pname, age, sex, state, enter_time, out_time) VALUES
+DELETE FROM patient WHERE pname IN ('王小明','李小红','张大勇','赵丽华','刘建国','陈美丽','杨志远','周晓燕','吴国栋','郑秀英');
+INSERT IGNORE INTO patient (pname, age, sex, state, enter_time, out_time) VALUES
 ('王小明', 35, 1, 1, '2025-06-02 09:30:00', '2025-06-08 10:00:00'),
 ('李小红', 28, 2, 0, '2025-06-16 11:00:00', '2025-06-22 14:00:00'),
 ('张大勇', 52, 1, 1, '2025-07-02 08:15:00', '2025-07-12 09:30:00'),
@@ -72,7 +78,8 @@ INSERT INTO patient (pname, age, sex, state, enter_time, out_time) VALUES
 -- =============================================
 -- 4. 医药公司
 -- =============================================
-INSERT INTO drugcompany (company_name, company_phone, createtime) VALUES
+DELETE FROM drugcompany WHERE company_name IN ('华润医药集团有限公司','国药控股股份有限公司','上海医药集团股份有限公司','广州白云山医药集团','石药控股集团有限公司','齐鲁制药有限公司','扬子江药业集团','恒瑞医药股份有限公司');
+INSERT IGNORE INTO drugcompany (company_name, company_phone, createtime) VALUES
 ('华润医药集团有限公司',     '010-88881001', '2025-01-10 09:00:00'),
 ('国药控股股份有限公司',     '010-88881002', '2025-01-15 10:00:00'),
 ('上海医药集团股份有限公司', '021-66662001', '2025-02-01 08:30:00'),
@@ -85,7 +92,8 @@ INSERT INTO drugcompany (company_name, company_phone, createtime) VALUES
 -- =============================================
 -- 5. 医药公司政策
 -- =============================================
-INSERT INTO company_policy (company_id, title, message, create_time) VALUES
+DELETE FROM company_policy WHERE company_id BETWEEN 1 AND 8;
+INSERT IGNORE INTO company_policy (company_id, title, message, create_time) VALUES
 (1, '2025年度药品集中采购实施方案', '为规范药品采购流程，降低采购成本，华润医药集团发布2025年度药品集中采购实施方案，涵盖抗生素、心血管、消化系统等大类药品的统一议价与供应保障机制。', '2025-02-01 09:00:00'),
 (1, '华润医药数字化转型行动计划', '全面推进医药供应链数字化管理，建立药品溯源平台，实现从生产到终端药店的全程可追溯。', '2025-04-15 14:00:00'),
 (2, '国药控股2025年度战略合作框架', '国药控股与全国三甲医院建立战略合作关系，优先保障基本药物供应，推进药品零加成政策落地。', '2025-02-20 10:00:00'),
@@ -100,7 +108,8 @@ INSERT INTO company_policy (company_id, title, message, create_time) VALUES
 -- =============================================
 -- 6. 城市信息
 -- =============================================
-INSERT INTO city (city_name, city_number, createtime) VALUES
+DELETE FROM city WHERE city_name IN ('北京','上海','广州','深圳','杭州','南京','成都','武汉','青岛','济南','西安','重庆','天津','苏州','长沙');
+INSERT IGNORE INTO city (city_name, city_number, createtime) VALUES
 ('北京',  100000, '2025-01-01 08:00:00'),
 ('上海',  200000, '2025-01-01 08:00:00'),
 ('广州',  510000, '2025-01-01 08:00:00'),
@@ -120,7 +129,8 @@ INSERT INTO city (city_name, city_number, createtime) VALUES
 -- =============================================
 -- 7. 医保政策
 -- =============================================
-INSERT INTO medical_policy (city_id, title, message, create_time) VALUES
+DELETE FROM medical_policy WHERE city_id BETWEEN 1 AND 10;
+INSERT IGNORE INTO medical_policy (city_id, title, message, create_time) VALUES
 (1,  '北京市2025年度城乡居民基本医疗保险参保缴费通知', '2025年度城乡居民医保个人缴费标准为每人每年380元，财政补助不低于640元。参保人员可享受住院、门诊慢特病、普通门诊等医保待遇。', '2025-01-15'),
 (1,  '北京市门诊共济保障机制实施细则', '自2025年3月1日起，职工医保个人账户可实现家庭成员共济使用，用于支付配偶、父母、子女在定点医疗机构的个人负担费用。', '2025-02-20'),
 (2,  '上海市医保药品目录（2025年版）调整公告', '新增纳入医保报销药品128种，其中西药62种、中成药66种，涵盖肿瘤、罕见病、慢性病等多个治疗领域。', '2025-01-10'),
@@ -133,7 +143,8 @@ INSERT INTO medical_policy (city_id, title, message, create_time) VALUES
 -- =============================================
 -- 8. 药品信息
 -- =============================================
-INSERT INTO drug (drug_name, drug_effect, drug_info, createtime) VALUES
+DELETE FROM drug WHERE drug_name IN ('阿莫西林胶囊','头孢克肟分散片','布洛芬缓释胶囊','对乙酰氨基酚片','奥美拉唑肠溶胶囊','蒙脱石散','氯雷他定片','盐酸氨溴索口服液','阿托伐他汀钙片','硝苯地平控释片','二甲双胍缓释片','胰岛素注射液','地塞米松磷酸钠注射液','葡萄糖注射液','氯化钠注射液','维生素C片','复方丹参滴丸','藿香正气水','连花清瘟胶囊','板蓝根颗粒');
+INSERT IGNORE INTO drug (drug_name, drug_effect, drug_info, createtime) VALUES
 ('阿莫西林胶囊',       '适用于敏感菌所致呼吸道感染、泌尿生殖道感染、皮肤软组织感染等。为广谱半合成青霉素类抗生素。',       '0.5g×24粒/盒，国药准字H44021356', '2025-01-10 09:00:00'),
 ('头孢克肟分散片',     '用于敏感菌所致的咽炎、扁桃体炎、急性支气管炎、慢性支气管炎急性发作、中耳炎、尿路感染等。',         '50mg×12片/盒，国药准字H20061245', '2025-01-15 10:00:00'),
 ('布洛芬缓释胶囊',     '用于缓解轻至中度疼痛如头痛、关节痛、偏头痛、牙痛、肌肉痛、神经痛、痛经，也用于普通感冒或流感引起的发热。', '0.3g×20粒/盒，国药准字H10900089', '2025-02-01 08:30:00'),
@@ -158,7 +169,8 @@ INSERT INTO drug (drug_name, drug_effect, drug_info, createtime) VALUES
 -- =============================================
 -- 9. 销售地点（药店）
 -- =============================================
-INSERT INTO sale (sale_name, sale_phone, createtime) VALUES
+DELETE FROM sale WHERE sale_name IN ('同仁堂药店（市南店）','老百姓大药房（崂山店）','国大药房（市北店）','海王星辰健康药房（李沧店）','益丰大药房（城阳店）','漱玉平民大药房（黄岛店）','一心堂药业（胶州店）','大参林医药（即墨店）','健之佳健康药房（平度店）','京东大药房（青岛店）','阿里健康大药房（青岛店）','叮当快药（市南店）');
+INSERT IGNORE INTO sale (sale_name, sale_phone, createtime) VALUES
 ('同仁堂药店（市南店）',       '0532-82880001', '2025-01-10 09:00:00'),
 ('老百姓大药房（崂山店）',     '0532-82880002', '2025-01-20 10:30:00'),
 ('国大药房（市北店）',         '0532-82880003', '2025-02-01 08:00:00'),
@@ -175,7 +187,8 @@ INSERT INTO sale (sale_name, sale_phone, createtime) VALUES
 -- =============================================
 -- 10. 药品-药店关系
 -- =============================================
-INSERT INTO drug_sale (drug_id, sale_id) VALUES
+DELETE FROM drug_sale WHERE drug_id BETWEEN 1 AND 20;
+INSERT IGNORE INTO drug_sale (drug_id, sale_id) VALUES
 (1, 1), (1, 2), (1, 3),
 (2, 1), (2, 4), (2, 5),
 (3, 2), (3, 6), (3, 10),
@@ -200,7 +213,8 @@ INSERT INTO drug_sale (drug_id, sale_id) VALUES
 -- =============================================
 -- 11. 必备材料
 -- =============================================
-INSERT INTO material (title, message, create_time) VALUES
+DELETE FROM material WHERE title IN ('身份证复印件','医保卡/社保卡','门诊病历本','检查检验报告单','住院通知书','手术知情同意书','麻醉知情同意书','出院小结','转诊证明','特殊药品使用知情同意书');
+INSERT IGNORE INTO material (title, message, create_time) VALUES
 ('身份证复印件',           '患者办理挂号、住院等业务时需提供本人有效身份证原件及复印件2份，复印件需正反面清晰。',           '2025-01-15 08:00:00'),
 ('医保卡/社保卡',         '参加基本医疗保险的患者就诊时须出示本人医保卡或社保卡，方可享受医保报销待遇。',               '2025-01-15 08:30:00'),
 ('门诊病历本',             '每位患者首次就诊需购买门诊病历本，用于记录病情诊断、处方信息及复诊记录，请妥善保管。',           '2025-01-20 09:00:00'),
@@ -215,7 +229,8 @@ INSERT INTO material (title, message, create_time) VALUES
 -- =============================================
 -- 12. 城市详情（经纬度）
 -- =============================================
-INSERT INTO sysregion (CityCode, MerName, Lat, Lng, Level) VALUES
+DELETE FROM sysregion WHERE CityCode IN ('110000','310000','440100','440300','370200','370100','320500','330100');
+INSERT IGNORE INTO sysregion (CityCode, MerName, Lat, Lng, Level) VALUES
 ('110000', '北京市',          39.9042,  116.4074, 1),
 ('310000', '上海市',          31.2304,  121.4737, 1),
 ('440100', '广东省广州市',    23.1292,  113.2644, 2),
@@ -224,6 +239,39 @@ INSERT INTO sysregion (CityCode, MerName, Lat, Lng, Level) VALUES
 ('370100', '山东省济南市',    36.6512,  117.1201, 2),
 ('320500', '江苏省苏州市',    31.2990,  120.5853, 2),
 ('330100', '浙江省杭州市',    30.2741,  120.1551, 2);
+
+-- =============================================
+-- 13. 权限菜单补充（init.sql 之外的新增模块）
+-- =============================================
+-- 说明：init.sql 已包含 10 条菜单（home/account/doctor/drugCompany/material/city/sale/patient/drug/permission）
+-- 如果数据库已通过 init.sql 初始化，以下 INSERT 会因主键冲突而忽略，不影响使用
+INSERT IGNORE INTO premission (id, name, title, path, pid, level) VALUES
+(1, 'home', '主页数据面板', '/home', 0, 1),
+(2, 'account', '用户管理', '/account', 0, 1),
+(3, 'doctor', '医师管理', '/doctor', 0, 1),
+(4, 'drugCompany', '医药公司管理', '/drugCompany', 0, 1),
+(5, 'material', '必备材料管理', '/material', 0, 1),
+(6, 'city', '城市信息管理', '/city', 0, 1),
+(7, 'sale', '销售地点管理', '/sale', 0, 1),
+(8, 'patient', '患者管理', '/patient', 0, 1),
+(9, 'drug', '药品信息管理', '/drug', 0, 1),
+(10, 'permission', '权限管理', '/permission', 0, 1),
+(11, 'audit', '审计日志', '/audit', 0, 1);
+
+-- =============================================
+-- 14. 角色权限分配
+-- =============================================
+-- 管理员（角色1）：拥有全部菜单权限
+INSERT IGNORE INTO role_permission (per_id, roleName) VALUES
+(1, '1'), (2, '1'), (3, '1'), (4, '1'), (5, '1'), (6, '1'), (7, '1'), (8, '1'), (9, '1'), (10, '1'), (11, '1');
+
+-- 医师（角色2）：可访问首页、医师管理、药品、患者、必备材料
+INSERT IGNORE INTO role_permission (per_id, roleName) VALUES
+(1, '2'), (3, '2'), (8, '2'), (9, '2'), (5, '2');
+
+-- 患者（角色3）：只能访问首页
+INSERT IGNORE INTO role_permission (per_id, roleName) VALUES
+(1, '3');
 
 -- =============================================
 -- 完成

@@ -5,6 +5,7 @@ import request from '@/utils/request'
 export const useUserStore = defineStore('user', () => {
   const token = ref(localStorage.getItem('token') || '')
   const userInfo = ref(null)
+  const permissions = ref([])
 
   const login = async (uname, pwd, uuid, code) => {
     const res = await request.post('/account/login', { uname, pwd, uuid, code })
@@ -15,8 +16,14 @@ export const useUserStore = defineStore('user', () => {
 
   const getUserInfo = async () => {
     const res = await request.get('/account/info')
-    userInfo.value = res.data
+    userInfo.value = res.data.account
+    permissions.value = res.data.permissions || []
     return res
+  }
+
+  const hasPermission = (path) => {
+    if (!permissions.value || permissions.value.length === 0) return true
+    return permissions.value.includes(path)
   }
 
   const logout = async () => {
@@ -24,7 +31,8 @@ export const useUserStore = defineStore('user', () => {
     localStorage.removeItem('token')
     token.value = ''
     userInfo.value = null
+    permissions.value = []
   }
 
-  return { token, userInfo, login, getUserInfo, logout }
+  return { token, userInfo, permissions, login, getUserInfo, hasPermission, logout }
 })

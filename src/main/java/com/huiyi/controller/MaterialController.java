@@ -2,6 +2,7 @@ package com.huiyi.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.huiyi.common.annotation.AuditLog;
 import com.huiyi.common.result.R;
 import com.huiyi.entity.Material;
 import com.huiyi.service.MaterialService;
@@ -37,6 +38,7 @@ public class MaterialController {
         return R.ok(materialService.getById(id));
     }
 
+    @AuditLog(module = "必备材料管理", action = "新增", description = "新增必备材料")
     @Operation(summary = "新增必备材料")
     @PostMapping
     public R<?> add(@RequestBody Material material) {
@@ -44,6 +46,7 @@ public class MaterialController {
         return R.ok();
     }
 
+    @AuditLog(module = "必备材料管理", action = "修改", description = "修改必备材料")
     @Operation(summary = "修改必备材料")
     @PutMapping
     public R<?> update(@RequestBody Material material) {
@@ -51,6 +54,7 @@ public class MaterialController {
         return R.ok();
     }
 
+    @AuditLog(module = "必备材料管理", action = "删除", description = "删除必备材料")
     @Operation(summary = "删除必备材料")
     @DeleteMapping("/{id}")
     public R<?> delete(@PathVariable Integer id) {

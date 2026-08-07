@@ -2,12 +2,14 @@ package com.huiyi.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.huiyi.common.annotation.AuditLog;
 import com.huiyi.common.result.R;
 import com.huiyi.entity.Drug;
 import com.huiyi.service.DrugService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "药品信息管理")
@@ -44,22 +46,28 @@ public class DrugController {
         return R.ok(drugService.getById(id));
     }
 
+    @AuditLog(module = "药品管理", action = "新增", description = "新增药品")
     @Operation(summary = "新增药品")
     @PostMapping
+    @CacheEvict(value = "home:stats", allEntries = true)
     public R<?> add(@RequestBody Drug drug) {
         drugService.save(drug);
         return R.ok();
     }
 
+    @AuditLog(module = "药品管理", action = "修改", description = "修改药品信息")
     @Operation(summary = "修改药品信息")
     @PutMapping
+    @CacheEvict(value = "home:stats", allEntries = true)
     public R<?> update(@RequestBody Drug drug) {
         drugService.updateById(drug);
         return R.ok();
     }
 
+    @AuditLog(module = "药品管理", action = "删除", description = "删除药品")
     @Operation(summary = "删除药品")
     @DeleteMapping("/{id}")
+    @CacheEvict(value = "home:stats", allEntries = true)
     public R<?> delete(@PathVariable Long id) {
         drugService.removeById(id);
         return R.ok();

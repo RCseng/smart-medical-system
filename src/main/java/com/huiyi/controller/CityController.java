@@ -2,6 +2,7 @@ package com.huiyi.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.huiyi.common.annotation.AuditLog;
 import com.huiyi.common.result.R;
 import com.huiyi.entity.City;
 import com.huiyi.service.CityService;
@@ -37,6 +38,7 @@ public class CityController {
         return R.ok(cityService.list());
     }
 
+    @AuditLog(module = "城市信息管理", action = "新增", description = "新增城市")
     @Operation(summary = "新增城市")
     @PostMapping
     public R<?> add(@RequestBody City city) {
@@ -44,6 +46,7 @@ public class CityController {
         return R.ok();
     }
 
+    @AuditLog(module = "城市信息管理", action = "修改", description = "修改城市")
     @Operation(summary = "修改城市")
     @PutMapping
     public R<?> update(@RequestBody City city) {
@@ -51,6 +54,7 @@ public class CityController {
         return R.ok();
     }
 
+    @AuditLog(module = "城市信息管理", action = "删除", description = "删除城市")
     @Operation(summary = "删除城市")
     @DeleteMapping("/{id}")
     public R<?> delete(@PathVariable Long id) {

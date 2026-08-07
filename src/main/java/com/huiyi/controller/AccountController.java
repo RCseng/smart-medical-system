@@ -4,6 +4,7 @@ import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.crypto.digest.DigestUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.huiyi.common.annotation.AuditLog;
 import com.huiyi.common.result.R;
 import com.huiyi.common.result.ResultCode;
 import com.huiyi.dto.LoginDto;
@@ -19,7 +20,9 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Tag(name = "用户管理")
@@ -36,6 +39,7 @@ public class AccountController {
     @Autowired
     private RolePermissionService rolePermissionService;
 
+    @AuditLog(module = "用户管理", action = "登录", description = "用户登录系统")
     @Operation(summary = "用户登录")
     @PostMapping("/login")
     public R<?> login(@Valid @RequestBody LoginDto loginDto) {
@@ -51,6 +55,7 @@ public class AccountController {
         return R.ok(StpUtil.getTokenInfo());
     }
 
+    @AuditLog(module = "用户管理", action = "退出", description = "用户退出登录")
     @Operation(summary = "退出登录")
     @PostMapping("/logout")
     public R<?> logout() {
@@ -58,11 +63,28 @@ public class AccountController {
         return R.ok();
     }
 
-    @Operation(summary = "获取当前用户信息")
+    @Operation(summary = "获取当前用户信息（含权限）")
     @GetMapping("/info")
     public R<?> info() {
         Long accountId = StpUtil.getLoginIdAsLong();
-        return R.ok(accountService.getById(accountId));
+        Account account = accountService.getById(accountId);
+        if (account == null) {
+            return R.fail(ResultCode.UNAUTHORIZED);
+        }
+        // 获取角色权限菜单
+        List<Integer> perIds = rolePermissionService.lambdaQuery()
+                .eq(com.huiyi.entity.RolePermission::getRoleName, account.getUtype())
+                .list().stream()
+                .map(com.huiyi.entity.RolePermission::getPerId)
+                .collect(Collectors.toList());
+        List<Premission> menus = perIds.isEmpty() ? List.of() : premissionService.listByIds(perIds);
+        List<String> permissions = menus.stream()
+                .map(Premission::getPath)
+                .collect(Collectors.toList());
+        Map<String, Object> result = new HashMap<>();
+        result.put("account", account);
+        result.put("permissions", permissions);
+        return R.ok(result);
     }
 
     @Operation(summary = "获取当前用户菜单权限")
@@ -91,6 +113,7 @@ public class AccountController {
         return R.ok(menus);
     }
 
+    @AuditLog(module = "用户管理", action = "修改", description = "重置用户密码")
     @Operation(summary = "重置密码")
     @PutMapping("/resetPwd/{id}")
     public R<?> resetPassword(@PathVariable Long id) {
@@ -98,6 +121,7 @@ public class AccountController {
         return R.ok();
     }
 
+    @AuditLog(module = "用户管理", action = "新增", description = "新增用户")
     @Operation(summary = "新增用户")
     @PostMapping
     public R<?> add(@RequestBody Account account) {
@@ -108,6 +132,7 @@ public class AccountController {
         return R.ok();
     }
 
+    @AuditLog(module = "用户管理", action = "修改", description = "修改用户信息")
     @Operation(summary = "修改用户")
     @PutMapping
     public R<?> update(@RequestBody Account account) {
@@ -118,6 +143,7 @@ public class AccountController {
         return R.ok();
     }
 
+    @AuditLog(module = "用户管理", action = "删除", description = "删除用户")
     @Operation(summary = "删除用户")
     @DeleteMapping("/{id}")
     public R<?> delete(@PathVariable Long id) {

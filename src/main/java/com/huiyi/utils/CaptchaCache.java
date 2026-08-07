@@ -1,42 +1,39 @@
 package com.huiyi.utils;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 
 /**
- * 验证码本地缓存（一次性、2分钟过期）
+ * 验证码缓存（基于 Redis，2 分钟过期）
  */
 @Component
 public class CaptchaCache {
 
-    private static final long EXPIRE_MS = 2 * 60 * 1000;
+    private static final long EXPIRE_MINUTES = 2;
+    private static final String PREFIX = "captcha:";
 
-    private final Map<String, CacheEntry> cache = new ConcurrentHashMap<>();
+    @Autowired
+    private StringRedisTemplate redis;
 
     public void put(String uuid, String code) {
-        cache.put(uuid, new CacheEntry(code, System.currentTimeMillis()));
+        redis.opsForValue().set(PREFIX + uuid, code, EXPIRE_MINUTES, TimeUnit.MINUTES);
     }
 
+    /**
+     * 校验验证码，一次有效（校验后立即删除）
+     */
     public boolean verify(String uuid, String code) {
-        CacheEntry entry = cache.remove(uuid);
-        if (entry == null) {
+        if (uuid == null || code == null) {
             return false;
         }
-        if (System.currentTimeMillis() - entry.createTime > EXPIRE_MS) {
+        String cached = redis.opsForValue().get(PREFIX + uuid);
+        if (cached == null) {
             return false;
         }
-        return entry.code.equalsIgnoreCase(code);
-    }
-
-    private static class CacheEntry {
-        String code;
-        long createTime;
-
-        CacheEntry(String code, long createTime) {
-            this.code = code;
-            this.createTime = createTime;
-        }
+        redis.delete(PREFIX + uuid);
+        return cached.equalsIgnoreCase(code);
     }
 }

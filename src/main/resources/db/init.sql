@@ -191,6 +191,25 @@ CREATE TABLE treat_type (
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='诊治类型表';
 
+-- 18. 审计日志表
+DROP TABLE IF EXISTS audit_log;
+CREATE TABLE audit_log (
+    id          BIGINT       NOT NULL AUTO_INCREMENT COMMENT '日志主键 id',
+    user_id     BIGINT       DEFAULT NULL COMMENT '操作用户 id',
+    username    VARCHAR(255) DEFAULT NULL COMMENT '用户名',
+    realname    VARCHAR(255) DEFAULT NULL COMMENT '真实姓名',
+    module      VARCHAR(255) DEFAULT NULL COMMENT '操作模块',
+    action      VARCHAR(50)  DEFAULT NULL COMMENT '操作类型（登录/退出/查询/新增/修改/删除）',
+    description TEXT         DEFAULT NULL COMMENT '操作描述',
+    target_id   VARCHAR(255) DEFAULT NULL COMMENT '目标数据 id',
+    ip          VARCHAR(50)  DEFAULT NULL COMMENT '请求 IP',
+    create_time DATETIME     DEFAULT NULL COMMENT '操作时间',
+    PRIMARY KEY (id),
+    INDEX idx_user_id (user_id),
+    INDEX idx_create_time (create_time),
+    INDEX idx_module_action (module, action)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='审计日志表';
+
 -- =============================================
 -- 初始数据
 -- =============================================
@@ -209,13 +228,17 @@ INSERT INTO treat_type (name) VALUES ('门诊'), ('住院');
 -- 权限菜单初始数据
 INSERT INTO premission (name, title, path, pid, level) VALUES 
 ('home', '主页数据面板', '/home', 0, 1),
+('account', '用户管理', '/account', 0, 1),
 ('doctor', '医师管理', '/doctor', 0, 1),
 ('drugCompany', '医药公司管理', '/drugCompany', 0, 1),
 ('material', '必备材料管理', '/material', 0, 1),
 ('city', '城市信息管理', '/city', 0, 1),
 ('sale', '销售地点管理', '/sale', 0, 1),
-('drug', '药品信息管理', '/drug', 0, 1);
+('patient', '患者管理', '/patient', 0, 1),
+('drug', '药品信息管理', '/drug', 0, 1),
+('permission', '权限管理', '/permission', 0, 1),
+('audit', '审计日志', '/audit', 0, 1);
 
 -- 角色权限关系（角色1管理员拥有全部菜单）
 INSERT INTO role_permission (per_id, roleName) VALUES 
-(1, '1'), (2, '1'), (3, '1'), (4, '1'), (5, '1'), (6, '1'), (7, '1');
+(1, '1'), (2, '1'), (3, '1'), (4, '1'), (5, '1'), (6, '1'), (7, '1'), (8, '1'), (9, '1'), (10, '1'), (11, '1');
