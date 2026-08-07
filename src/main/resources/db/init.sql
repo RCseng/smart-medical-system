@@ -166,6 +166,9 @@ CREATE TABLE sale (
     sale_id     BIGINT       NOT NULL AUTO_INCREMENT COMMENT '药店主键 id',
     sale_name   VARCHAR(255) DEFAULT NULL COMMENT '药店名称',
     sale_phone  VARCHAR(255) DEFAULT NULL COMMENT '药店联系电话',
+    longitude   DOUBLE       DEFAULT NULL COMMENT '经度',
+    latitude    DOUBLE       DEFAULT NULL COMMENT '纬度',
+    address     VARCHAR(500) DEFAULT NULL COMMENT '详细地址',
     createtime  DATETIME     DEFAULT NULL COMMENT '药店创建时间',
     updatetime  DATETIME     DEFAULT NULL COMMENT '更新时间',
     PRIMARY KEY (sale_id)
@@ -238,8 +241,9 @@ INSERT INTO premission (name, title, path, pid, level) VALUES
 ('drug', '药品信息管理', '/drug', 0, 1),
 ('permission', '权限管理', '/permission', 0, 1),
 ('audit', '审计日志', '/audit', 0, 1),
-('chat', '智能问答', '/chat', 0, 1);
+('chat', '智能问答', '/chat', 0, 1),
+('saleMap', '销售地点地图', '/saleMap', 0, 1);
 
 -- 角色权限关系（角色1管理员拥有全部菜单）
 INSERT INTO role_permission (per_id, roleName) VALUES 
-(1, '1'), (2, '1'), (3, '1'), (4, '1'), (5, '1'), (6, '1'), (7, '1'), (8, '1'), (9, '1'), (10, '1'), (11, '1'), (12, '1');
+(1, '1'), (2, '1'), (3, '1'), (4, '1'), (5, '1'), (6, '1'), (7, '1'), (8, '1'), (9, '1'), (10, '1'), (11, '1'), (12, '1'), (13, '1');

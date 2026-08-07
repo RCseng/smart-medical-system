@@ -13,5 +13,12 @@
   <body>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
+    <!-- 高德地图 JS API 2.0：移到 body 末尾避免阻塞页面渲染 -->
+    <script>
+      window._AMapSecurityConfig = {
+        securityJsCode: 'e85afdbf8463e9f964baaef8d404f069'
+      }
+    </script>
+    <script src="https://webapi.amap.com/maps?v=2.0&key=4e52a66bb82dc10399942227b9530e2f&plugin=AMap.Geocoder,AMap.PlaceSearch"></script>
   </body>
 </html>

@@ -55,6 +55,12 @@ const routes = [
         meta: { title: '销售地点管理', icon: 'Shop', permission: '/sale' }
       },
       {
+        path: 'saleMap',
+        name: 'SaleMap',
+        component: () => import('@/views/saleMap/index.vue'),
+        meta: { title: '销售地点地图', icon: 'MapLocation', permission: '/saleMap' }
+      },
+      {
         path: 'patient',
         name: 'Patient',
         component: () => import('@/views/patient/index.vue'),

@@ -14,6 +14,12 @@ public class Sale {
     private Long saleId;
     private String saleName;
     private String salePhone;
+    /** 经度 */
+    private Double longitude;
+    /** 纬度 */
+    private Double latitude;
+    /** 详细地址 */
+    private String address;
     private LocalDateTime createtime;
     private LocalDateTime updatetime;
 }

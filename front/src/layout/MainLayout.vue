@@ -227,5 +227,8 @@ const handleLogout = async () => { await userStore.logout(); router.push('/login
   padding: 24px;
   min-height: 0;
   overflow-y: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
 }
 </style>
