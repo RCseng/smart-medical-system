@@ -237,8 +237,9 @@ INSERT INTO premission (name, title, path, pid, level) VALUES
 ('patient', '患者管理', '/patient', 0, 1),
 ('drug', '药品信息管理', '/drug', 0, 1),
 ('permission', '权限管理', '/permission', 0, 1),
-('audit', '审计日志', '/audit', 0, 1);
+('audit', '审计日志', '/audit', 0, 1),
+('chat', '智能问答', '/chat', 0, 1);
 
 -- 角色权限关系（角色1管理员拥有全部菜单）
 INSERT INTO role_permission (per_id, roleName) VALUES 
-(1, '1'), (2, '1'), (3, '1'), (4, '1'), (5, '1'), (6, '1'), (7, '1'), (8, '1'), (9, '1'), (10, '1'), (11, '1');
+(1, '1'), (2, '1'), (3, '1'), (4, '1'), (5, '1'), (6, '1'), (7, '1'), (8, '1'), (9, '1'), (10, '1'), (11, '1'), (12, '1');

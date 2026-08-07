@@ -77,6 +77,12 @@ const routes = [
         name: 'Audit',
         component: () => import('@/views/audit/index.vue'),
         meta: { title: '审计日志', icon: 'Document', permission: '/audit' }
+      },
+      {
+        path: 'chat',
+        name: 'Chat',
+        component: () => import('@/views/chat/index.vue'),
+        meta: { title: '智能问答', icon: 'ChatDotRound', permission: '/chat' }
       }
     ]
   }
