@@ -2,10 +2,8 @@ import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import router from '@/router'
 
-const isDev = import.meta.env.MODE === 'development'
-
 const request = axios.create({
-  baseURL: isDev ? '/api' : '',
+  baseURL: '/api',
   timeout: 15000
 })
 

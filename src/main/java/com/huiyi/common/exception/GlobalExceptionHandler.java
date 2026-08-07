@@ -7,10 +7,17 @@ import com.huiyi.common.result.ResultCode;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    /** 静态资源不存在（如 favicon.ico、index.html），静默返回 404，不打印日志 */
+    @ExceptionHandler(NoResourceFoundException.class)
+    public R<?> handleNoResource(NoResourceFoundException e) {
+        return R.fail(ResultCode.NOT_FOUND);
+    }
 
     @ExceptionHandler(NotLoginException.class)
     public R<?> handleNotLogin(NotLoginException e) {
