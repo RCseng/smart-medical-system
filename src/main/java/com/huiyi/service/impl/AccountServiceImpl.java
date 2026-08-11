@@ -2,9 +2,10 @@ package com.huiyi.service.impl;
 
 import cn.hutool.crypto.digest.DigestUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.huiyi.entity.Account;
 import com.huiyi.mapper.AccountMapper;
+import com.huiyi.common.base.BaseServiceImpl;
+
 import com.huiyi.service.AccountService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -13,7 +14,7 @@ import java.util.List;
 
 @Slf4j
 @Service
-public class AccountServiceImpl extends ServiceImpl<AccountMapper, Account> implements AccountService {
+public class AccountServiceImpl extends BaseServiceImpl<AccountMapper, Account> implements AccountService {
 
     @Override
     public Account login(String uname, String pwd) {

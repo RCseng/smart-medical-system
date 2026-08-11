@@ -46,6 +46,13 @@
             <version>${mybatis-plus.version}</version>
         </dependency>
 
+        <!-- dynamic-datasource 读写分离（MyBatis-Plus 同团队）-->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>dynamic-datasource-spring-boot3-starter</artifactId>
+            <version>4.3.1</version>
+        </dependency>
+
         <!-- MySQL -->
         <dependency>
             <groupId>com.mysql</groupId>
